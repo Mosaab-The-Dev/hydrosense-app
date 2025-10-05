@@ -1,50 +1,240 @@
-# Welcome to your Expo app 👋
+# HydroSense 🌊
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A comprehensive water quality monitoring mobile application built with React Native and Expo. HydroSense enables users to track and analyze water quality parameters including pH levels, temperature, turbidity, and TDS (Total Dissolved Solids) to protect and monitor water resources.
 
-## Get started
+## 🌟 Features
 
-1. Install dependencies
+### Core Functionality
+
+- **Water Quality Monitoring**: Track essential water quality parameters
+  - pH Levels (6.5-8.5 optimal range)
+  - Temperature monitoring (15-30°C range)
+  - Turbidity measurement (NTU units)
+  - TDS (Total Dissolved Solids) tracking
+
+- **Experiment Management**: Create, track, and analyze water quality experiments
+  - Start new detection experiments with custom titles and descriptions
+  - Real-time sensor data collection and analysis
+  - Historical experiment tracking and review
+  - Detailed experiment results with status indicators
+
+- **User Authentication**: Secure user management with Supabase
+  - Email/password authentication
+  - User session management
+  - Profile management
+
+### User Interface
+
+- **Modern Design**: Clean, intuitive interface with Tailwind CSS styling
+- **Responsive Layout**: Optimized for mobile devices with tablet support
+- **Dark/Light Mode**: Automatic theme switching based on system preferences
+- **Interactive Components**: Smooth animations and haptic feedback
+
+## 🏗️ Technical Architecture
+
+### Frontend Stack
+
+- **React Native**: Cross-platform mobile development
+- **Expo**: Development platform and build tools
+- **TypeScript**: Type-safe development
+- **Expo Router**: File-based navigation system
+- **Tailwind CSS**: Utility-first styling with NativeWind
+- **React Native Reanimated**: Smooth animations
+
+### Backend & Database
+
+- **Supabase**: Backend-as-a-Service for authentication and database
+- **PostgreSQL**: Database for storing experiment data
+- **REST API**: Custom API endpoints for experiment management
+
+### Key Dependencies
+
+- `@supabase/supabase-js`: Database and authentication
+- `expo-router`: Navigation system
+- `react-native-reanimated`: Animations
+- `nativewind`: Tailwind CSS for React Native
+- `lucide-react-native`: Icon library
+- `@expo/vector-icons`: Additional icon support
+
+## 📱 App Structure
+
+### Navigation
+
+```
+app/
+├── (auth)/           # Authentication screens
+│   ├── _layout.tsx   # Auth layout
+│   └── index.tsx     # Login/Signup screen
+├── (tabs)/           # Main app screens
+│   ├── _layout.tsx   # Tab navigation
+│   ├── index.tsx     # Home/Dashboard
+│   ├── history.tsx   # Experiment history
+│   └── profile.tsx   # User profile
+└── experiments/      # Experiment detail screens
+    └── [id]/
+        └── index.tsx # Individual experiment view
+```
+
+### Key Components
+
+- `StartDetection`: Modal for creating new experiments
+- `AuthForm`: User authentication forms
+- `UI Components`: Reusable UI elements (buttons, inputs, dialogs)
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- Expo CLI
+- iOS Simulator or Android Emulator (for development)
+- Supabase account for backend services
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd hydrosense
+   ```
+
+2. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. **Environment Setup**
+   Create a `.env` file in the root directory:
 
-   ```bash
-   npx expo start
+   ```env
+   EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+   EXPO_PUBLIC_SUPABASE_KEY=your_supabase_anon_key
+   EXPO_PUBLIC_API_URL=your_api_url
    ```
 
-In the output, you'll find options to open the app in a
+4. **Start the development server**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```bash
+   npm start
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+5. **Run on device/simulator**
 
-## Get a fresh project
+   ```bash
+   # iOS
+   npm run ios
 
-When you're ready, run:
+   # Android
+   npm run android
 
-```bash
-npm run reset-project
-```
+   # Web
+   npm run web
+   ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📊 Water Quality Parameters
 
-## Learn more
+### pH Levels
 
-To learn more about developing your project with Expo, look at the following resources:
+- **Optimal Range**: 6.5 - 8.5
+- **Good Range**: 6.0 - 9.0
+- **Critical**: Outside 6.0 - 9.0
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Temperature
 
-## Join the community
+- **Excellent**: 20°C - 25°C
+- **Normal**: 15°C - 30°C
+- **Warning**: Outside 15°C - 30°C
 
-Join our community of developers creating universal apps.
+### Turbidity
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Excellent**: < 1 NTU
+- **Good**: < 5 NTU
+- **Normal**: 5+ NTU
+
+## 🔧 Development
+
+### Available Scripts
+
+- `npm start`: Start Expo development server
+- `npm run android`: Run on Android device/emulator
+- `npm run ios`: Run on iOS device/simulator
+- `npm run web`: Run in web browser
+- `npm run lint`: Run ESLint
+
+### Code Structure
+
+- **Components**: Reusable UI components in `/components`
+- **Screens**: App screens in `/app`
+- **Utils**: Utility functions and configurations
+- **Hooks**: Custom React hooks for shared logic
+
+## 🌐 API Integration
+
+The app integrates with a custom REST API for experiment management:
+
+### Endpoints
+
+- `POST /experiments`: Create new experiment
+- `GET /experiments?userId={id}`: Fetch user experiments
+- `GET /experiments/{id}`: Get specific experiment
+- `PATCH /experiments/{id}`: Update experiment data
+
+### Data Flow
+
+1. User creates experiment → API call to create experiment
+2. Sensor data collection → Real-time data updates
+3. Analysis completion → Results stored and displayed
+
+## 🎨 Design System
+
+### Color Palette
+
+- **Primary**: #0279C2 (Blue)
+- **Success**: #10B981 (Green)
+- **Warning**: #F59E0B (Orange)
+- **Error**: #EF4444 (Red)
+- **Neutral**: Gray scale variations
+
+### Typography
+
+- **Headings**: Bold, large text for titles
+- **Body**: Regular weight for content
+- **Captions**: Small text for metadata
+
+## 📱 Platform Support
+
+- **iOS**: Full support with native features
+- **Android**: Full support with Material Design
+- **Web**: Progressive Web App capabilities
+
+## 🔒 Security
+
+- **Authentication**: Secure user authentication with Supabase
+- **Data Protection**: User data encrypted in transit and at rest
+- **Session Management**: Automatic token refresh and secure storage
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🆘 Support
+
+For support and questions:
+
+- Create an issue in the repository
+- Contact the development team
+- Check the documentation for common solutions
+
+---
+
+**HydroSense** - Protecting water resources through technology 🌊✨

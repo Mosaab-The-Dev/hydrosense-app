@@ -1,98 +1,96 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import StartDetection from "@/components/StartDetection";
+import { IconSymbol } from "@/components/ui/icon-symbol";
+import React from "react";
+import { Image, Text, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const parameterCards = [
+    {
+      title: "PH Levels",
+      icon: "drop.fill",
+      color: "#3B82F6",
+      bgColor: "bg-blue-50",
+    },
+    {
+      title: "Turbidity",
+      icon: "eye.fill",
+      color: "#8B5CF6",
+      bgColor: "bg-purple-50",
+    },
+    {
+      title: "Temperature",
+      icon: "thermometer",
+      color: "#F59E0B",
+      bgColor: "bg-orange-50",
+    },
+    {
+      title: "TDS",
+      icon: "speedometer",
+      color: "#10B981",
+      bgColor: "bg-green-50",
+    },
+  ];
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <SafeAreaProvider className="h-screen">
+      <SafeAreaView className="flex-1 bg-gray-50">
+        <View className="flex-1 justify-between items-center p-6">
+          {/* Logo and Title */}
+          <View className="items-center mb-8">
+            <View className="w-20 h-20 mb-4 rounded-full items-center justify-center">
+              <Image
+                source={require("@/assets/images/logo-transparent.png")}
+                style={{ width: 256, height: 256 }}
+                resizeMode="contain"
+                onError={(error) => console.log("Image load error:", error)}
+                onLoad={() => console.log("Image loaded successfully")}
+                className="mt-24"
+              />
+            </View>
+          </View>
+
+          {/* Parameter Cards */}
+          <View>
+            <View className="w-full mb-8">
+              <View className="flex-row flex-wrap justify-between">
+                {parameterCards.map((card, index) => (
+                  <View
+                    key={index}
+                    className="w-[48%] mb-4 bg-white rounded-2xl border border-gray-100 p-6 items-center"
+                  >
+                    <View
+                      className={`w-12 h-12 ${card.bgColor} rounded-full items-center justify-center mb-3`}
+                    >
+                      <IconSymbol
+                        name={card.icon as any}
+                        size={24}
+                        color={card.color}
+                      />
+                    </View>
+                    <Text className="text-gray-700 font-medium text-center">
+                      {card.title}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* Start Detection Button with Background */}
+            <View className="bg-white rounded-2xl border border-gray-100 p-6">
+              <View className="items-center mb-4">
+                <Text className="text-xl font-semibold text-gray-900 mb-2">
+                  Start New Experiment
+                </Text>
+                <Text className="text-gray-600 text-center leading-5">
+                  Begin water quality analysis with our advanced sensors
+                </Text>
+              </View>
+              <StartDetection />
+            </View>
+          </View>
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
