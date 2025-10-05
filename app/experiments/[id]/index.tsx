@@ -14,7 +14,7 @@ type Experiment = {
   name: string;
   description: string | null;
   ph: string | null;
-  temperature: string | null;
+  tds: string | null;
   turbidity: string | null;
   solution: string | null;
   summary: string | null;
@@ -54,19 +54,17 @@ const ExperimentScreen = () => {
     }
   };
 
-  const getStatus = (
-    value: number,
-    type: "ph" | "temperature" | "turbidity"
-  ) => {
+  const getStatus = (value: number, type: "ph" | "tds" | "turbidity") => {
     if (type === "ph") {
       if (value >= 6.5 && value <= 8.5) return "optimal";
       if (value >= 6.0 && value <= 9.0) return "good";
       return "warning";
     }
-    if (type === "temperature") {
-      if (value >= 20 && value <= 25) return "excellent";
-      if (value >= 15 && value <= 30) return "normal";
-      return "warning";
+    if (type === "tds") {
+      if (value < 300) return "excellent";
+      if (value >= 300 && value <= 500) return "good";
+      if (value > 500 && value <= 900) return "fair";
+      return "poor";
     }
     if (type === "turbidity") {
       if (value < 1) return "excellent";
@@ -84,8 +82,12 @@ const ExperimentScreen = () => {
         return "text-blue-600 bg-blue-50";
       case "good":
         return "text-yellow-600 bg-yellow-50";
+      case "fair":
+        return "text-orange-600 bg-orange-50";
       case "normal":
         return "text-gray-600 bg-gray-50";
+      case "poor":
+        return "text-red-600 bg-red-50";
       case "warning":
         return "text-red-600 bg-red-50";
       default:
@@ -130,17 +132,6 @@ const ExperimentScreen = () => {
     },
     {
       id: 2,
-      name: "Temperature",
-      icon: "thermometer",
-      color: "bg-orange-500",
-      value: experiment.temperature,
-      unit: "°C",
-      status: experiment.temperature
-        ? getStatus(parseFloat(experiment.temperature), "temperature")
-        : "unknown",
-    },
-    {
-      id: 3,
       name: "Turbidity",
       icon: "eye",
       color: "bg-purple-500",
@@ -148,6 +139,17 @@ const ExperimentScreen = () => {
       unit: "NTU",
       status: experiment.turbidity
         ? getStatus(parseFloat(experiment.turbidity), "turbidity")
+        : "unknown",
+    },
+    {
+      id: 3,
+      name: "TDS",
+      icon: "speedometer",
+      color: "bg-green-500",
+      value: experiment.tds,
+      unit: "ppm",
+      status: experiment.tds
+        ? getStatus(parseFloat(experiment.tds), "tds")
         : "unknown",
     },
   ];
@@ -160,7 +162,7 @@ const ExperimentScreen = () => {
 
     // Fallback: check if data is still being collected
     const allDataAvailable =
-      experiment.ph && experiment.temperature && experiment.turbidity;
+      experiment.ph && experiment.tds && experiment.turbidity;
 
     if (!allDataAvailable) {
       return "Sensor data is being collected. Please wait for the analysis to complete.";
@@ -178,21 +180,20 @@ const ExperimentScreen = () => {
 
     // Fallback: Generate basic summary from sensor data
     const allDataAvailable =
-      experiment.ph && experiment.temperature && experiment.turbidity;
+      experiment.ph && experiment.tds && experiment.turbidity;
 
     if (!allDataAvailable) {
       return null;
     }
 
     const phValue = parseFloat(experiment.ph!);
-    const tempValue = parseFloat(experiment.temperature!);
+    const tdsValue = parseFloat(experiment.tds!);
     const turbValue = parseFloat(experiment.turbidity!);
 
     const issues = [];
     if (phValue < 6.5 || phValue > 8.5)
       issues.push("pH levels are outside optimal range");
-    if (tempValue < 15 || tempValue > 30)
-      issues.push("temperature is not ideal");
+    if (tdsValue > 500) issues.push("TDS levels are elevated");
     if (turbValue >= 5) issues.push("turbidity is elevated");
 
     if (issues.length === 0) {

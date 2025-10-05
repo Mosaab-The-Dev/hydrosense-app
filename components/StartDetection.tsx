@@ -67,8 +67,8 @@ const StartDetection = () => {
       // Generate dummy sensor data immediately
       const sensorData = {
         ph: (Math.random() * (8.5 - 6.5) + 6.5).toFixed(2), // pH between 6.5-8.5
-        temperature: (Math.random() * (30 - 18) + 18).toFixed(1), // Temp between 18-30°C
         turbidity: (Math.random() * (5 - 0.5) + 0.5).toFixed(2), // Turbidity between 0.5-5 NTU
+        tds: (Math.random() * (500 - 50) + 50).toFixed(0), // TDS between 50-500 ppm
       };
 
       // Update experiment with sensor data via PATCH request

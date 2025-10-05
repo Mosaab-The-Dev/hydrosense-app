@@ -19,12 +19,6 @@ export default function HomeScreen() {
       bgColor: "bg-purple-50",
     },
     {
-      title: "Temperature",
-      icon: "thermometer",
-      color: "#F59E0B",
-      bgColor: "bg-orange-50",
-    },
-    {
       title: "TDS",
       icon: "speedometer",
       color: "#10B981",

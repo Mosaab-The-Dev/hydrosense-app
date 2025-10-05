@@ -1,6 +1,6 @@
 # HydroSense 🌊
 
-A comprehensive water quality monitoring mobile application built with React Native and Expo. HydroSense enables users to track and analyze water quality parameters including pH levels, temperature, turbidity, and TDS (Total Dissolved Solids) to protect and monitor water resources.
+A comprehensive water quality monitoring mobile application built with React Native and Expo. HydroSense enables users to track and analyze water quality parameters including pH levels, turbidity, and TDS (Total Dissolved Solids) to protect and monitor water resources.
 
 ## 🌟 Features
 
@@ -8,9 +8,8 @@ A comprehensive water quality monitoring mobile application built with React Nat
 
 - **Water Quality Monitoring**: Track essential water quality parameters
   - pH Levels (6.5-8.5 optimal range)
-  - Temperature monitoring (15-30°C range)
   - Turbidity measurement (NTU units)
-  - TDS (Total Dissolved Solids) tracking
+  - TDS (Total Dissolved Solids) tracking (0-500 ppm optimal range)
 
 - **Experiment Management**: Create, track, and analyze water quality experiments
   - Start new detection experiments with custom titles and descriptions
@@ -141,17 +140,18 @@ app/
 - **Good Range**: 6.0 - 9.0
 - **Critical**: Outside 6.0 - 9.0
 
-### Temperature
-
-- **Excellent**: 20°C - 25°C
-- **Normal**: 15°C - 30°C
-- **Warning**: Outside 15°C - 30°C
-
 ### Turbidity
 
 - **Excellent**: < 1 NTU
 - **Good**: < 5 NTU
 - **Normal**: 5+ NTU
+
+### TDS (Total Dissolved Solids)
+
+- **Excellent**: < 300 ppm
+- **Good**: 300 - 500 ppm
+- **Fair**: 500 - 900 ppm
+- **Poor**: > 900 ppm
 
 ## 🔧 Development
 

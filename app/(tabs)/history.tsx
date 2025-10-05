@@ -16,7 +16,7 @@ type Experiment = {
   name: string;
   description: string | null;
   ph: string | null;
-  temperature: string | null;
+  tds: string | null;
   turbidity: string | null;
   solution: string | null;
   summary: string | null;
@@ -221,17 +221,13 @@ const History = () => {
                   <View className="flex-row items-center">
                     <View
                       className={`w-2 h-2 rounded-full mr-2 ${
-                        experiment.ph &&
-                        experiment.temperature &&
-                        experiment.turbidity
+                        experiment.ph && experiment.tds && experiment.turbidity
                           ? "bg-green-500"
                           : "bg-yellow-500"
                       }`}
                     />
                     <Text className="text-sm text-gray-600">
-                      {experiment.ph &&
-                      experiment.temperature &&
-                      experiment.turbidity
+                      {experiment.ph && experiment.tds && experiment.turbidity
                         ? "Completed"
                         : "Processing"}
                     </Text>
